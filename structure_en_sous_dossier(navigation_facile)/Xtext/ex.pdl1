@@ -1,0 +1,13 @@
+process MyProcess {
+  resource Machine stock 4
+  resource Testeur stock 2
+
+  wd Programmation
+  wd Test
+
+  ws f2s from Programmation to Test
+
+  usage Programmation uses 2 of Machine
+  usage Test uses 1 of Testeur
+  note Check text "Vérifier que les ressources sont disponibles avant le test" on Programmation, Test
+}

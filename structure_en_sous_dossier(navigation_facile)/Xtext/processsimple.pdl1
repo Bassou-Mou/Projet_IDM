@@ -1,0 +1,11 @@
+process study2eat {
+  resource food stock 10
+
+  wd study
+  wd eat
+
+  ws f2s from study to eat
+
+  usage eat uses 4 of food
+    note Check text "exist food?" on eat
+}

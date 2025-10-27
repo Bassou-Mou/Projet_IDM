@@ -1,0 +1,35 @@
+Résultat de validation pour /home/o-l/Bureau/Ecole/IDM/TP/fr.n7.simplePDL/PRocesssimpleerrone.xmi:
+- Process: OK
+- WorkDefinition: OK
+- WorkSequence: 2 erreurs trouvées
+=> Erreur dans simplepdl.impl.WorkSequenceImpl@6a28ffa4 (linkType: startToStart): Duplicate WorkSequence: study --startToStart--> eat
+=> Erreur dans simplepdl.impl.WorkSequenceImpl@5c30a9b0 (linkType: startToStart): Duplicate WorkSequence: study --startToStart--> eat
+- Guidance: OK
+- Resource: OK
+- ResourceUsage: OK
+Résultat de validation pour /home/o-l/Bureau/Ecole/IDM/TP/fr.n7.simplePDL/process-ws-selfloop.xmi:
+- Process: OK
+- WorkDefinition: OK
+- WorkSequence: 1 erreurs trouvées
+=> Erreur dans simplepdl.impl.WorkSequenceImpl@1ddf84b8 (linkType: startToStart): La dépendance relie l'activité wd1 à elle-même
+- Guidance: OK
+- Resource: OK
+- ResourceUsage: OK
+Résultat de validation pour /home/o-l/Bureau/Ecole/IDM/TP/fr.n7.simplePDL/process-resource-over.xmi:
+- Process: OK
+- WorkDefinition: OK
+- WorkSequence: OK
+- Guidance: OK
+- Resource: OK
+- ResourceUsage: 1 erreurs trouvées
+=> Erreur dans simplepdl.impl.ResourceUsageImpl@6ca8564a (quantity: 5): La quantité utilisée dépasse le stock disponible pour la ressource CPU
+Résultat de validation pour /home/o-l/Bureau/Ecole/IDM/TP/fr.n7.simplePDL/process-wd-dupname.xmi:
+- Process: OK
+- WorkDefinition: 2 erreurs trouvées
+=> Erreur dans hi [simplepdl.impl.WorkDefinitionImpl@50b472aa (name: hi)]: Le nom de l'activité (hi) n'est pas unique
+=> Erreur dans hi [simplepdl.impl.WorkDefinitionImpl@31368b99 (name: hi)]: Le nom de l'activité (hi) n'est pas unique
+- WorkSequence: OK
+- Guidance: OK
+- Resource: OK
+- ResourceUsage: OK
+Fini.
