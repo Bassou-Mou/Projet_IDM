@@ -1,0 +1,29 @@
+Résultat de validation pour /home/o-l/Bureau/Ecole/IDM/TP/fr.n7.PetriNet/model/petri-dup-id.xmi:
+- PetriNet: OK
+- Place: 4 erreurs trouvées
+=> Erreur dans fr.n7.PetriNet.impl.PlaceImpl@7880cdf3 (id: P1) (tokenCount: 1): La place doit être connectée à au moins une transition
+=> Erreur dans fr.n7.PetriNet.impl.PlaceImpl@7880cdf3 (id: P1) (tokenCount: 1): L'identifiant de l'élément (P1) n'est pas unique
+=> Erreur dans fr.n7.PetriNet.impl.PlaceImpl@76908cc0 (id: P1) (tokenCount: 2): La place doit être connectée à au moins une transition
+=> Erreur dans fr.n7.PetriNet.impl.PlaceImpl@76908cc0 (id: P1) (tokenCount: 2): L'identifiant de l'élément (P1) n'est pas unique
+- Transition: OK
+- Arc: OK
+- ReadArc: OK
+- PetriNetElement: OK
+Résultat de validation pour /home/o-l/Bureau/Ecole/IDM/TP/fr.n7.PetriNet/model/petri-place-isole.xmi:
+- PetriNet: OK
+- Place: 1 erreurs trouvées
+=> Erreur dans fr.n7.PetriNet.impl.PlaceImpl@4b5d6a01 (id: Solonely) (tokenCount: 1): La place doit être connectée à au moins une transition
+- Transition: 1 erreurs trouvées
+=> Erreur dans fr.n7.PetriNet.impl.TransitionImpl@4a22f9e2 (id: t1) (timeMin: 0, timeMax: 1): La transition doit être connectée à au moins une place
+- Arc: OK
+- ReadArc: OK
+- PetriNetElement: OK
+Résultat de validation pour /home/o-l/Bureau/Ecole/IDM/TP/fr.n7.PetriNet/model/petri-invalid-arc.xmi:
+- PetriNet: OK
+- Place: OK
+- Transition: OK
+- Arc: 1 erreurs trouvées
+=> Erreur dans fr.n7.PetriNet.impl.ArcImpl@72a7c7e0 (id: A1) (weight: 1): P1etP2sont de même type
+- ReadArc: OK
+- PetriNetElement: OK
+Fini.

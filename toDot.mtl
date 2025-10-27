@@ -1,0 +1,43 @@
+[comment encoding = UTF-8 /]
+[module toDot('http://www.example.org/PetriNet')]
+
+[template public PetriNettoDot(petrinet : PetriNet)]
+[comment @main/]
+[file (petrinet.name + '.dot', false, 'UTF-8')]
+digraph "[petrinet.name/]" {
+    graph ['['/] ranksep=0.8, nodesep=0.5 [']'/];
+    node ['['/] fontsize=10 [']'/];
+    
+    node ['['/] shape=circle, width=0.6, fixedsize=true [']'/];
+	[for (p : Place | petrinet.petrinetelements->select(oclIsKindOf(Place))->collect(oclAsType(Place)))]
+	[p.id/] [p.formatPlaceAttributes()/];
+	[/for]
+
+    node ['['/] shape=box, width=0.8, height=0.3, fixedsize=true [']'/];
+	[for (t : Transition | petrinet.petrinetelements->select(oclIsKindOf(Transition))->collect(oclAsType(Transition)))]
+	[t.id/] [t.formatTransitionAttributes()/];
+	[/for]
+
+	[for (arc : Arc | petrinet.petrinetelements->select(oclIsKindOf(Arc))->collect(oclAsType(Arc)))]
+    [arc.source.id/] -> [arc.target.id/][arc.formatArcAttributes()/];
+	[/for]
+}
+[/file]
+[/template]
+
+[template public formatPlaceAttributes(p : Place)]
+['['/] label="[p.formatTokenLabel()/]", xlabel="[p.id/]"[']'/]
+[/template]
+
+[template public formatTransitionAttributes(t : Transition)]
+['['/] label="[t.id/]", xlabel="['['/][t.timeMin/],[if (t.timeMax = -1)]w['['/][else][t.timeMax/][']'/] [/if]"[']'/]
+[/template]
+
+[template public formatArcAttributes(arc : Arc)]
+[if (arc.oclIsKindOf(ReadArc))]['['/]arrowhead=dot[if (arc.weight <> 1)], label="[arc.weight/]"[/if][']'/][else][if (arc.weight <> 1)] ['['/]label="[arc.weight/]"[']'/] [/if][/if]
+[/template]
+
+
+[template public formatTokenLabel(p : Place)]
+[if (p.tokenCount = 0)][/if][if (p.tokenCount = 1)]●[/if][if (p.tokenCount > 1)][p.tokenCount/][/if]
+[/template]
