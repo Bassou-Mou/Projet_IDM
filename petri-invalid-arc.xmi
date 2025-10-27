@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PetriNet:PetriNet
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:PetriNet="http://www.example.org/PetriNet"
+    name="invalid_arc">
+  <petrinetelements
+      xsi:type="PetriNet:Place"
+      id="P1"
+      arcSortant="//@petrinetelements.2"
+      tokenCount="1"/>
+  <petrinetelements
+      xsi:type="PetriNet:Place"
+      id="P2"
+      arcEntrant="//@petrinetelements.2"/>
+  <petrinetelements
+      xsi:type="PetriNet:Arc"
+      id="A1"
+      weight="1"
+      source="//@petrinetelements.0"
+      target="//@petrinetelements.1"/>
+</PetriNet:PetriNet>

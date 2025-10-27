@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PetriNet:PetriNet
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:PetriNet="http://www.example.org/PetriNet"
+    name="isole">
+  <petrinetelements
+      xsi:type="PetriNet:Place"
+      id="Solonely"
+      tokenCount="1"/>
+  <petrinetelements
+      xsi:type="PetriNet:Transition"
+      id="t1"
+      timeMax="1"/>
+</PetriNet:PetriNet>

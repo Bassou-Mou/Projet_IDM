@@ -1,0 +1,26 @@
+net developpement
+pl Conception_ready (1)
+pl Conception_running (0)
+pl Conception_started (0)
+pl Conception_finished (0)
+pl RedactionDoc_ready (1)
+pl RedactionDoc_running (0)
+pl RedactionDoc_started (0)
+pl RedactionDoc_finished (0)
+pl Programmation_ready (1)
+pl Programmation_running (0)
+pl Programmation_started (0)
+pl Programmation_finished (0)
+pl RedactionTests_ready (1)
+pl RedactionTests_running (0)
+pl RedactionTests_started (0)
+pl RedactionTests_finished (0)
+pl Programmation_pc (10)
+tr Conception_start [0,1] Conception_ready -> Conception_running Conception_started
+tr Conception_finish [0,1] Conception_running -> Conception_finished
+tr RedactionDoc_start [0,1] RedactionDoc_ready Conception_started?1 -> RedactionDoc_running RedactionDoc_started
+tr RedactionDoc_finish [0,1] RedactionDoc_running Conception_finished?1 -> RedactionDoc_finished
+tr Programmation_start [0,1] Programmation_ready Programmation_pc*3 Conception_finished?1 -> Programmation_running Programmation_started
+tr Programmation_finish [0,1] Programmation_running -> Programmation_finished Programmation_pc*3
+tr RedactionTests_start [0,1] RedactionTests_ready Conception_started?1 -> RedactionTests_running RedactionTests_started
+tr RedactionTests_finish [0,1] RedactionTests_running Programmation_finished?1 -> RedactionTests_finished

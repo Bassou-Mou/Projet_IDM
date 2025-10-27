@@ -1,0 +1,31 @@
+grammar fr.n7.pdl1.PDL1 with org.eclipse.xtext.common.Terminals
+
+generate pDL1 "http://www.n7.fr/pdl1"
+
+Process:
+  'process' name=ID '{'
+    (elements+=ProcessElement)*
+  '}';
+
+ProcessElement:
+  WorkDefinition | WorkSequence | Resource | ResourceUsage | Guidance;
+
+WorkDefinition:
+  'wd' name=ID;
+
+WorkSequence:
+  'ws' linkType=WorkSequenceType 'from' predecessor=[WorkDefinition] 'to' successor=[WorkDefinition];
+
+enum WorkSequenceType:
+  s2s | f2s | s2f | f2f;
+
+Resource:
+  'resource' name=ID 'stock' stock=INT;
+
+ResourceUsage:
+  'usage' usedbywd=[WorkDefinition] 'uses' quantity=INT 'of' resource=[Resource];
+
+// Guidance : doit toujours référencer au moins un ProcessElement
+Guidance:
+  'note' name=ID? 'text' text=STRING
+  'on' elements+=[ProcessElement] (',' elements+=[ProcessElement])*;
