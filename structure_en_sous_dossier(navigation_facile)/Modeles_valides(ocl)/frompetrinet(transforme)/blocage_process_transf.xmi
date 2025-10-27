@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<PetriNet:PetriNet xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:PetriNet="http://www.example.org/PetriNet" name="blocage_cyclique">
+  <petrinetelements xsi:type="PetriNet:Place" id="Wd1_ready" arcSortant="//@petrinetelements.6" tokenCount="1"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Wd1_running" arcSortant="//@petrinetelements.9" arcEntrant="//@petrinetelements.7"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Wd1_started" arcEntrant="//@petrinetelements.8"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Wd1_finished" arcSortant="//@petrinetelements.22" arcEntrant="//@petrinetelements.10"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="Wd1_start" arcSortant="//@petrinetelements.7 //@petrinetelements.8" arcEntrant="//@petrinetelements.6 //@petrinetelements.23" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="Wd1_finish" arcSortant="//@petrinetelements.10" arcEntrant="//@petrinetelements.9" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd1_ready_to_start" weight="1" source="//@petrinetelements.0" target="//@petrinetelements.4"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd1_start_to_running" weight="1" source="//@petrinetelements.4" target="//@petrinetelements.1"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd1_start_to_started" weight="1" source="//@petrinetelements.4" target="//@petrinetelements.2"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd1_running_to_finish" weight="1" source="//@petrinetelements.1" target="//@petrinetelements.5"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd1_finish_to_finished" weight="1" source="//@petrinetelements.5" target="//@petrinetelements.3"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Wd2_ready" arcSortant="//@petrinetelements.17" tokenCount="1"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Wd2_running" arcSortant="//@petrinetelements.20" arcEntrant="//@petrinetelements.18"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Wd2_started" arcSortant="//@petrinetelements.23" arcEntrant="//@petrinetelements.19"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Wd2_finished" arcEntrant="//@petrinetelements.21"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="Wd2_start" arcSortant="//@petrinetelements.18 //@petrinetelements.19" arcEntrant="//@petrinetelements.17 //@petrinetelements.22" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="Wd2_finish" arcSortant="//@petrinetelements.21" arcEntrant="//@petrinetelements.20" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd2_ready_to_start" weight="1" source="//@petrinetelements.11" target="//@petrinetelements.15"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd2_start_to_running" weight="1" source="//@petrinetelements.15" target="//@petrinetelements.12"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd2_start_to_started" weight="1" source="//@petrinetelements.15" target="//@petrinetelements.13"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd2_running_to_finish" weight="1" source="//@petrinetelements.12" target="//@petrinetelements.16"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Wd2_finish_to_finished" weight="1" source="//@petrinetelements.16" target="//@petrinetelements.14"/>
+  <petrinetelements xsi:type="PetriNet:ReadArc" id="Wd1_finished_to_Wd2_start" weight="1" source="//@petrinetelements.3" target="//@petrinetelements.15"/>
+  <petrinetelements xsi:type="PetriNet:ReadArc" id="Wd2_started_to_Wd1_start" weight="1" source="//@petrinetelements.13" target="//@petrinetelements.4"/>
+</PetriNet:PetriNet>

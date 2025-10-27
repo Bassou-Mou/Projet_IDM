@@ -1,0 +1,12 @@
+
+<> (study_finished = 1);
+<> (eat_finished = 1);
+
+[] (study_ready + study_running + study_finished = 1);
+[] (eat_ready + eat_running + eat_finished = 1);
+
+[] (eat_food >= 0);
+[] (eat_food <= 10);
+
+[] (study_finished = 1 => [] (study_finished = 1));
+[] (eat_finished = 1 => [] (eat_finished = 1));

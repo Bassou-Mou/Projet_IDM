@@ -1,0 +1,31 @@
+[comment encoding = UTF-8 /]
+[module verify('http://simplepdl')]
+
+[template public toLTL(aProcess : Process)]
+[comment @main/]
+[file (aProcess.name.concat('_verification.ltl'), false, 'UTF-8')]
+
+[comment]Terminaison : chaque activité finit[/comment]
+[for (wd : WorkDefinition | aProcess.processElements->filter(WorkDefinition))]
+<> ([wd.name/]_finished = 1);
+[/for]
+
+[comment] État unique : ready + started + finished = 1 [/comment]
+[for (wd : WorkDefinition | aProcess.processElements->filter(WorkDefinition))]
+['['/][']'/] ([wd.name/]_ready + [wd.name/]_running + [wd.name/]_finished = 1);
+[/for]
+
+[comment] Ressources (hypothèse PN : place nommée WD_Resource, stock initial = Resource.Stock)[/comment]
+[for (wd : WorkDefinition | aProcess.processElements->filter(WorkDefinition))]
+[for (ru : ResourceUsage | wd.resourceusage)]
+['['/][']'/] ([wd.name/]_[ru.resource.name/] >= 0);
+['['/][']'/] ([wd.name/]_[ru.resource.name/] <= [ru.resource.Stock/]);
+[/for]
+[/for]
+
+[comment] Une activité terminée ne revient jamais à un autre état[/comment]
+[for (wd : WorkDefinition | aProcess.processElements->filter(WorkDefinition))]
+['['/][']'/] ([wd.name/]_finished = 1 => ['['/][']'/] ([wd.name/]_finished = 1));
+[/for]
+[/file]
+[/template]

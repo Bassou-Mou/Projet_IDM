@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<PetriNet:PetriNet xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:PetriNet="http://www.example.org/PetriNet" name="developpement">
+  <petrinetelements xsi:type="PetriNet:Place" id="Conception_ready" arcSortant="//@petrinetelements.6" tokenCount="1"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Conception_running" arcSortant="//@petrinetelements.9" arcEntrant="//@petrinetelements.7"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Conception_started" arcSortant="//@petrinetelements.48 //@petrinetelements.50" arcEntrant="//@petrinetelements.8"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Conception_finished" arcSortant="//@petrinetelements.47 //@petrinetelements.49" arcEntrant="//@petrinetelements.10"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="Conception_start" arcSortant="//@petrinetelements.7 //@petrinetelements.8" arcEntrant="//@petrinetelements.6" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="Conception_finish" arcSortant="//@petrinetelements.10" arcEntrant="//@petrinetelements.9" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Conception_ready_to_start" weight="1" source="//@petrinetelements.0" target="//@petrinetelements.4"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Conception_start_to_running" weight="1" source="//@petrinetelements.4" target="//@petrinetelements.1"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Conception_start_to_started" weight="1" source="//@petrinetelements.4" target="//@petrinetelements.2"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Conception_running_to_finish" weight="1" source="//@petrinetelements.1" target="//@petrinetelements.5"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Conception_finish_to_finished" weight="1" source="//@petrinetelements.5" target="//@petrinetelements.3"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="RedactionDoc_ready" arcSortant="//@petrinetelements.17" tokenCount="1"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="RedactionDoc_running" arcSortant="//@petrinetelements.20" arcEntrant="//@petrinetelements.18"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="RedactionDoc_started" arcEntrant="//@petrinetelements.19"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="RedactionDoc_finished" arcEntrant="//@petrinetelements.21"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="RedactionDoc_start" arcSortant="//@petrinetelements.18 //@petrinetelements.19" arcEntrant="//@petrinetelements.17 //@petrinetelements.48" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="RedactionDoc_finish" arcSortant="//@petrinetelements.21" arcEntrant="//@petrinetelements.20 //@petrinetelements.47" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionDoc_ready_to_start" weight="1" source="//@petrinetelements.11" target="//@petrinetelements.15"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionDoc_start_to_running" weight="1" source="//@petrinetelements.15" target="//@petrinetelements.12"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionDoc_start_to_started" weight="1" source="//@petrinetelements.15" target="//@petrinetelements.13"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionDoc_running_to_finish" weight="1" source="//@petrinetelements.12" target="//@petrinetelements.16"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionDoc_finish_to_finished" weight="1" source="//@petrinetelements.16" target="//@petrinetelements.14"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Programmation_ready" arcSortant="//@petrinetelements.28" tokenCount="1"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Programmation_running" arcSortant="//@petrinetelements.31" arcEntrant="//@petrinetelements.29"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Programmation_started" arcEntrant="//@petrinetelements.30"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Programmation_finished" arcSortant="//@petrinetelements.51" arcEntrant="//@petrinetelements.32"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="Programmation_start" arcSortant="//@petrinetelements.29 //@petrinetelements.30" arcEntrant="//@petrinetelements.28 //@petrinetelements.45 //@petrinetelements.49" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="Programmation_finish" arcSortant="//@petrinetelements.32 //@petrinetelements.46" arcEntrant="//@petrinetelements.31" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Programmation_ready_to_start" weight="1" source="//@petrinetelements.22" target="//@petrinetelements.26"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Programmation_start_to_running" weight="1" source="//@petrinetelements.26" target="//@petrinetelements.23"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Programmation_start_to_started" weight="1" source="//@petrinetelements.26" target="//@petrinetelements.24"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Programmation_running_to_finish" weight="1" source="//@petrinetelements.23" target="//@petrinetelements.27"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Programmation_finish_to_finished" weight="1" source="//@petrinetelements.27" target="//@petrinetelements.25"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="RedactionTests_ready" arcSortant="//@petrinetelements.39" tokenCount="1"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="RedactionTests_running" arcSortant="//@petrinetelements.42" arcEntrant="//@petrinetelements.40"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="RedactionTests_started" arcEntrant="//@petrinetelements.41"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="RedactionTests_finished" arcEntrant="//@petrinetelements.43"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="RedactionTests_start" arcSortant="//@petrinetelements.40 //@petrinetelements.41" arcEntrant="//@petrinetelements.39 //@petrinetelements.50" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Transition" id="RedactionTests_finish" arcSortant="//@petrinetelements.43" arcEntrant="//@petrinetelements.42 //@petrinetelements.51" timeMax="1"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionTests_ready_to_start" weight="1" source="//@petrinetelements.33" target="//@petrinetelements.37"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionTests_start_to_running" weight="1" source="//@petrinetelements.37" target="//@petrinetelements.34"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionTests_start_to_started" weight="1" source="//@petrinetelements.37" target="//@petrinetelements.35"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionTests_running_to_finish" weight="1" source="//@petrinetelements.34" target="//@petrinetelements.38"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="RedactionTests_finish_to_finished" weight="1" source="//@petrinetelements.38" target="//@petrinetelements.36"/>
+  <petrinetelements xsi:type="PetriNet:Place" id="Programmation_pc" arcSortant="//@petrinetelements.45" arcEntrant="//@petrinetelements.46" tokenCount="10"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Programmation_pc_use" weight="3" source="//@petrinetelements.44" target="//@petrinetelements.26"/>
+  <petrinetelements xsi:type="PetriNet:Arc" id="Programmation_pc_retour" weight="3" source="//@petrinetelements.27" target="//@petrinetelements.44"/>
+  <petrinetelements xsi:type="PetriNet:ReadArc" id="Conception_finished_to_RedactionDoc_finish" weight="1" source="//@petrinetelements.3" target="//@petrinetelements.16"/>
+  <petrinetelements xsi:type="PetriNet:ReadArc" id="Conception_started_to_RedactionDoc_start" weight="1" source="//@petrinetelements.2" target="//@petrinetelements.15"/>
+  <petrinetelements xsi:type="PetriNet:ReadArc" id="Conception_finished_to_Programmation_start" weight="1" source="//@petrinetelements.3" target="//@petrinetelements.26"/>
+  <petrinetelements xsi:type="PetriNet:ReadArc" id="Conception_started_to_RedactionTests_start" weight="1" source="//@petrinetelements.2" target="//@petrinetelements.37"/>
+  <petrinetelements xsi:type="PetriNet:ReadArc" id="Programmation_finished_to_RedactionTests_finish" weight="1" source="//@petrinetelements.25" target="//@petrinetelements.38"/>
+</PetriNet:PetriNet>

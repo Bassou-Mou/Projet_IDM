@@ -1,0 +1,43 @@
+[comment encoding = UTF-8 /]
+[module toTina('http://www.example.org/PetriNet')]
+
+[template public PetriNettoTina(petrinet : PetriNet)]
+[comment @main/]
+[file (petrinet.name + '.net', false, 'UTF-8')]
+net [petrinet.name/]
+[for (p : Place | petrinet.getPlaces())]
+pl [p.id/] ([p.tokenCount/])
+[/for]
+[for (t : Transition | petrinet.getTransitions())]
+tr [t.id/] ['['/][t.timeMin/],[if (t.timeMax = -1) ]w['['/][else][t.timeMax/][']'/][/if] [t.formatInputArcs()/] -> [t.formatOutputArcs()/]
+[/for]
+[/file]
+[/template]
+
+[query public getPlaces(petrinet : PetriNet) : Sequence(Place) =
+    petrinet.petrinetelements->select(oclIsKindOf(Place))->collect(oclAsType(Place))
+/]
+
+[query public getTransitions(petrinet : PetriNet) : Sequence(Transition) =
+    petrinet.petrinetelements->select(oclIsKindOf(Transition))->collect(oclAsType(Transition))
+/]
+
+[query public getArcs(petrinet : PetriNet) : Sequence(Arc) =
+    petrinet.petrinetelements->select(oclIsKindOf(Arc))->collect(oclAsType(Arc))
+/]
+
+[query public getInputPlaces(t : Transition) : Sequence(Place) =
+    t.arcEntrant->select(oclIsKindOf(Arc))->collect(oclAsType(Arc)).source->select(oclIsKindOf(Place))->collect(oclAsType(Place))
+/]
+
+[query public getOutputPlaces(t : Transition) : Sequence(Place) =
+    t.arcSortant->select(oclIsKindOf(Arc))->collect(oclAsType(Arc)).target->select(oclIsKindOf(Place))->collect(oclAsType(Place))
+/]
+
+[template public formatInputArcs(t : Transition) post(trim())]
+    [for (arc : Arc | t.arcEntrant->select(oclIsKindOf(Arc))->collect(oclAsType(Arc))) separator(' ')][if (arc.oclIsKindOf(ReadArc))][arc.source.id/]?[arc.weight/][else][arc.source.id/][if (arc.weight > 1)]*[arc.weight/][/if][/if][/for]
+[/template]
+
+[template public formatOutputArcs(t : Transition) post(trim())]
+    [for (arc : Arc | t.arcSortant->select(oclIsKindOf(Arc))->collect(oclAsType(Arc))) separator(' ')][arc.target.id/][if (arc.weight > 1)]*[arc.weight/][/if][/for]
+[/template]

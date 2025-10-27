@@ -1,0 +1,81 @@
+-- @path simplepdlMM=/fr.n7.simplePDL/SimplePDL.ecore
+-- @path MMPDL1=/fr.n7.pdl1/model/generated/PDL1.ecore
+
+module pdl1tosimplepdl;
+
+create OUT : simplepdlMM from IN : MMPDL1;
+
+-- Process : elements → processElements (ResourceUsage exclus)
+rule Process2Process {
+    from s : MMPDL1!Process
+    to   proc : simplepdlMM!Process (
+        name <- s.name,
+		processElements <- 
+		    s.elements
+		      ->select(e | not e.oclIsTypeOf(MMPDL1!ResourceUsage))
+		      ->collect(e | thisModule.resolveTemp(e, 'pe'))
+)
+}
+
+-- WorkDefinition : ajoute process et ses ResourceUsage
+rule WD2WD {
+    from s : MMPDL1!WorkDefinition
+    to   pe : simplepdlMM!WorkDefinition (
+        name <- s.name,
+        process <- thisModule.resolveTemp(s.eContainer(), 'proc'),
+        resourceusage <- MMPDL1!ResourceUsage.allInstances()
+                           ->select(u | u.usedbywd = s)
+                           ->collect(u | thisModule.resolveTemp(u, 'ru'))
+    )
+}
+
+-- WorkSequence : conversion du type d'énumération
+rule WS2WS {
+    from s : MMPDL1!WorkSequence (
+        not s.predecessor.oclIsUndefined() and not s.successor.oclIsUndefined()
+    )
+    to   pe : simplepdlMM!WorkSequence (
+        linkType   <- thisModule.convertLinkType(s.linkType),
+        predecessor<- thisModule.resolveTemp(s.predecessor, 'pe'),
+        successor  <- thisModule.resolveTemp(s.successor, 'pe'),
+        process    <- thisModule.resolveTemp(s.eContainer(), 'proc')
+    )
+}
+
+-- Resource : stock → Stock, ajoute process
+rule Resource2Resource {
+    from s : MMPDL1!Resource
+    to   pe : simplepdlMM!Resource (
+        name  <- s.name,
+        Stock <- s.stock,
+        process <- thisModule.resolveTemp(s.eContainer(), 'proc')
+    )
+}
+
+-- ResourceUsage : contenu dans WorkDefinition
+rule RU2RU {
+    from s : MMPDL1!ResourceUsage
+    to   ru : simplepdlMM!ResourceUsage (
+        quantity <- s.quantity,
+        resource <- thisModule.resolveTemp(s.resource, 'pe')
+    )
+}
+
+-- Guidance : copie nom, texte et éléments liés
+rule Guidance2Guidance {
+    from s : MMPDL1!Guidance
+    to   pe : simplepdlMM!Guidance (
+        name <- s.name,
+        text <- s.text,
+        elements <- s.elements->collect(e | thisModule.resolveTemp(e, 'pe')),
+        process <- thisModule.resolveTemp(s.eContainer(), 'proc')
+    )
+}
+
+-- Enum : s2s→startToStart, f2s→finishToStart, s2f→startToFinish, f2f→finishToFinish
+helper def: convertLinkType(x : MMPDL1!WorkSequenceType) : simplepdlMM!WorkSequenceType =
+    if x = #s2s then #startToStart
+    else if x = #f2s then #finishToStart
+    else if x = #s2f then #startToFinish
+    else #finishToFinish
+    endif endif endif;

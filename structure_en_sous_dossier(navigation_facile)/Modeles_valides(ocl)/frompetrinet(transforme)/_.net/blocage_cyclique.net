@@ -1,0 +1,13 @@
+net blocage_cyclique
+pl Wd1_ready (1)
+pl Wd1_running (0)
+pl Wd1_started (0)
+pl Wd1_finished (0)
+pl Wd2_ready (1)
+pl Wd2_running (0)
+pl Wd2_started (0)
+pl Wd2_finished (0)
+tr Wd1_start [0,1] Wd1_ready Wd2_started?1 -> Wd1_running Wd1_started
+tr Wd1_finish [0,1] Wd1_running -> Wd1_finished
+tr Wd2_start [0,1] Wd2_ready Wd1_finished?1 -> Wd2_running Wd2_started
+tr Wd2_finish [0,1] Wd2_running -> Wd2_finished

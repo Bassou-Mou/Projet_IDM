@@ -1,0 +1,10 @@
+
+<> (Wd1_finished = 1);
+<> (Wd2_finished = 1);
+
+[] (Wd1_ready + Wd1_running + Wd1_finished = 1);
+[] (Wd2_ready + Wd2_running + Wd2_finished = 1);
+
+
+[] (Wd1_finished = 1 => [] (Wd1_finished = 1));
+[] (Wd2_finished = 1 => [] (Wd2_finished = 1));

@@ -1,0 +1,14 @@
+net study2eat_petrinet
+pl study_ready (1)
+pl study_running (0)
+pl study_started (0)
+pl study_finished (0)
+pl eat_ready (1)
+pl eat_running (0)
+pl eat_started (0)
+pl eat_finished (0)
+pl eat_food (10)
+tr study_start [0,1] study_ready -> study_running study_started
+tr study_finish [0,1] study_running -> study_finished
+tr eat_start [0,1] eat_ready eat_food*4 -> eat_running eat_started
+tr eat_finish [0,1] eat_running study_started?1 -> eat_finished eat_food*4

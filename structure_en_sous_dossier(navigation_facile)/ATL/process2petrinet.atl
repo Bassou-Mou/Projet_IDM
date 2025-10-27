@@ -1,0 +1,179 @@
+-- @path simplepdl=/fr.n7.simplepdl/simplepdl.ecore
+-- @path petrinetMM=/fr.n7.PetriNet/model/PetriNet.ecore
+
+module process2petrinet;
+create OUT : petrinetMM from IN : simplepdl;
+
+
+-- helper pour retrouver le Process contenant un WorkDefinition ou un WorkSequence
+helper context simplepdl!ProcessElement def: getProcess() : simplepdl!Process =
+    simplepdl!Process.allInstances()
+        ->select(p | p.processElements->includes(self))
+        ->first();
+
+-- helper pour retrouver la WorkDefinition contenant une ResourceUsage
+helper context simplepdl!ResourceUsage def: getWorkDefinition() : simplepdl!WorkDefinition =
+    simplepdl!WorkDefinition.allInstances()
+        ->select(w | w.resourceusage->includes(self))
+        ->first();
+
+-- Process -> PetriNet
+rule Process2PetriNet {
+    from 
+        process : simplepdl!Process
+    to
+        petrinet : petrinetMM!PetriNet (
+            name <- process.name
+            -- petrinetelements seront créés automatiquement plus tard grâce aux eOpposites (références inverses)
+        )
+}
+
+-- WorkDefinition -> 3 places, 2 transitions, 4 arcs
+rule WorkDefinition2Elements {
+    from
+        wd : simplepdl!WorkDefinition
+    to
+        ready : petrinetMM!Place (
+            id <- wd.name + '_ready',
+            tokenCount <- 1,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        running : petrinetMM!Place (
+            id <- wd.name + '_running',
+            tokenCount <- 0,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        started : petrinetMM!Place (
+            id <- wd.name + '_started',
+            tokenCount <- 0,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        finished : petrinetMM!Place (
+            id <- wd.name + '_finished',
+            tokenCount <- 0,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        start : petrinetMM!Transition (
+            id <- wd.name + '_start',
+            timeMin <- 0,
+            timeMax <- 1,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        finish : petrinetMM!Transition (
+            id <- wd.name + '_finish',
+            timeMin <- 0,
+            timeMax <- 1,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        readytostart : petrinetMM!Arc (
+            id <- wd.name + '_ready_to_start',
+            weight <- 1,
+            source <- ready,
+            target <- start,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        starttorunning : petrinetMM!Arc (
+            id <- wd.name + '_start_to_running',
+            weight <- 1,
+            source <- start,
+            target <- running,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        starttostarted : petrinetMM!Arc (
+            id <- wd.name + '_start_to_started',
+            weight <- 1,
+            source <- start,
+            target <- started,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        runningtofinish : petrinetMM!Arc (
+            id <- wd.name + '_running_to_finish',
+            weight <- 1,
+            source <- running,
+            target <- finish,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        ),
+        finishtofinished : petrinetMM!Arc (
+            id <- wd.name + '_finish_to_finished',
+            weight <- 1,
+            source <- finish,
+            target <- finished,
+            PetriNet <- thisModule.resolveTemp(wd.getProcess(), 'petrinet')
+        )
+}
+
+-- ResourceUsage -> création de la place et des arcs
+rule ResourceUsage2Elements {
+    from
+        ru : simplepdl!ResourceUsage
+    using {
+        wdName : String = ru.getWorkDefinition().name;
+        resName : String = ru.resource.name;
+    }
+    to
+        resource_place : petrinetMM!Place (
+            id <- wdName + '_' + resName,
+            tokenCount <- ru.resource.Stock,
+            PetriNet <- thisModule.resolveTemp(ru.getWorkDefinition().getProcess(), 'petrinet')
+        ),
+        resource_usage_arc : petrinetMM!Arc (
+            id <- wdName + '_' + resName + '_use',
+            weight <- ru.quantity,
+            source <- resource_place,
+            target <- thisModule.resolveTemp(ru.getWorkDefinition(), 'start'),
+            PetriNet <- thisModule.resolveTemp(ru.getWorkDefinition().getProcess(), 'petrinet')
+        ),
+        resource_retour : petrinetMM!Arc (
+            id <- wdName + '_' + resName + '_retour',
+            weight <- ru.quantity,
+            source <- thisModule.resolveTemp(ru.getWorkDefinition(), 'finish'),
+            target <- resource_place,
+            PetriNet <- thisModule.resolveTemp(ru.getWorkDefinition().getProcess(), 'petrinet')
+        )
+}
+
+-- WorkSequence → création d’un ReadArc
+rule WorkSequence2ReadArc {
+    from
+        ws : simplepdl!WorkSequence
+    to
+        readArc : petrinetMM!ReadArc (
+            id <- 
+                ws.predecessor.name + '_' +
+                (if ws.linkType = #startToStart or ws.linkType = #startToFinish then
+                    'started_to_'
+                else
+                    'finished_to_'
+                endif) +
+                ws.successor.name + '_' +
+                (if ws.linkType = #startToStart or ws.linkType = #finishToStart then
+                    'start'
+                else
+                    'finish'
+                endif),
+
+            weight <- 1,
+
+            source <- thisModule.resolveTemp(
+                ws.predecessor,
+                (if ws.linkType = #startToStart or ws.linkType = #startToFinish then
+                    'started'
+                else
+                    'finished'
+                endif)
+            ),
+
+            target <- thisModule.resolveTemp(
+                ws.successor,
+                (if ws.linkType = #startToStart or ws.linkType = #finishToStart then
+                    'start'
+                else
+                    'finish'
+                endif)
+            ),
+
+            PetriNet <- thisModule.resolveTemp(ws.getProcess(), 'petrinet')
+        )
+}
+
+

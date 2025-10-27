@@ -1,0 +1,50 @@
+[comment encoding = UTF-8 /]
+[module toDOT('http://simplepdl')]
+
+[template public ProcessToDOT(aProcess : Process)]
+[comment @main/]
+[file (aProcess.name + '.dot', false, 'UTF-8')]
+digraph [aProcess.name/] {
+
+    [for (wd : WorkDefinition | aProcess.processElements->select(oclIsKindOf(WorkDefinition))->collect(oclAsType(WorkDefinition)))]
+        "[wd.name/]" [ '[' /] shape=ellipse label="[wd.name/]" [ ']' /];
+    [/for]
+
+    [for (r : Resource | aProcess.processElements->select(oclIsKindOf(Resource))->collect(oclAsType(Resource)))]
+        "[r.name/]" [ '[' /] shape=box label="[r.name/]\n([r.Stock/])" [ ']' /];
+    [/for]
+
+    [for (ws : WorkSequence | aProcess.processElements->select(oclIsKindOf(WorkSequence))->collect(oclAsType(WorkSequence)))]
+        "[ws.predecessor.name/]" -> "[ws.successor.name/]" [ '[' /] arrowhead=vee label="[ws.linkType.toLabel()/]" [ ']' /];
+    [/for]
+
+    [for (wd : WorkDefinition | aProcess.processElements->select(oclIsKindOf(WorkDefinition))->collect(oclAsType(WorkDefinition)))]
+        [for (u : ResourceUsage | wd.resourceusage)]
+            "[wd.name/]" -> "[u.resource.name/]" [ '[' /] style=dotted label="uses [u.quantity/]" arrowhead=vee [ ']' /];
+        [/for]
+    [/for]
+}
+[/file]
+[/template]
+
+[query public getWDs(p: Process) : OrderedSet(WorkDefinition) = 
+    p.processElements->select(e | e.oclIsTypeOf(WorkDefinition))
+        ->collect(e | e.oclAsType(WorkDefinition))
+        ->asOrderedSet()
+/]
+
+[query public toLabel(linkType : WorkSequenceType) : String =
+    if (linkType = WorkSequenceType::startToStart) then
+        's2s'
+    else
+        if (linkType = WorkSequenceType::startToFinish) then
+            's2f'
+        else
+            if (linkType = WorkSequenceType::finishToStart) then
+                'f2s'
+            else
+                'f2f'
+            endif
+        endif
+    endif
+/]

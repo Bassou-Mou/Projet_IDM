@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="ASCII"?>
+<simplepdl:Process
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:simplepdl="http://simplepdl"
+    xsi:schemaLocation="http://simplepdl SimplePDL.ecore"
+    name="study2eat">
+  <processElements
+      xsi:type="simplepdl:WorkDefinition"
+      linksToSuccessors="//@processElements.3"
+      name="study"/>
+  <processElements
+      xsi:type="simplepdl:WorkDefinition"
+      linksToPredecessors="//@processElements.3"
+      name="eat">
+    <resourceusage
+        resource="//@processElements.4"
+        quantity="4"/>
+  </processElements>
+  <processElements
+      xsi:type="simplepdl:Guidance"
+      text="exist food?"
+      elements="//@processElements.1"
+      name="Check"/>
+  <processElements
+      xsi:type="simplepdl:WorkSequence"
+      linkType="finishToStart"
+      predecessor="//@processElements.0"
+      successor="//@processElements.1"/>
+  <processElements
+      xsi:type="simplepdl:Resource"
+      name="food"
+      Stock="10"/>
+</simplepdl:Process>
